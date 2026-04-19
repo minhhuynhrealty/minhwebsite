@@ -480,6 +480,7 @@
   <!-- HERO -->
   <section class="hero">
     <video id="vid1" muted playsinline webkit-playsinline autoplay loop preload="auto">
+      <source media="(max-width: 900px)" src="Building Video S.mp4" type="video/mp4" />
       <source src="Building Video.mp4" type="video/mp4" />
     </video>
     <video id="vid2" muted playsinline preload="auto">
@@ -634,7 +635,14 @@
     const vid2 = document.getElementById('vid2');
     const isMobile = window.matchMedia('(max-width: 900px)').matches || ('ontouchstart' in window);
 
-    if (!isMobile) {
+    if (isMobile) {
+      // Jump back just before the end to avoid the black-frame stutter from loop attribute
+      vid1.addEventListener('timeupdate', () => {
+        if (vid1.duration && vid1.currentTime >= vid1.duration - 0.3) {
+          vid1.currentTime = 0;
+        }
+      });
+    } else {
       // Desktop: seamless dual-video crossfade loop
       const CROSSFADE = 0.8;
       let active = vid1, standby = vid2, crossfading = false;
