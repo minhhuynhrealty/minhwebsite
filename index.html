@@ -495,8 +495,6 @@
     <video id="vid2" muted playsinline preload="auto">
       <source src="Building Video.mp4" type="video/mp4" />
     </video>
-    <div id="dbg" style="position:absolute;top:10px;left:10px;z-index:999;background:rgba(0,0,0,0.85);color:#0f0;font:12px/1.5 monospace;padding:10px;border-radius:6px;max-width:90vw;word-break:break-all;"></div>
-
     <div class="hero-scroll">
       <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M1 1L8 8L15 1" stroke="rgba(240,244,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -658,27 +656,6 @@
       }
     }
     portraitMQ.addEventListener('change', syncVideos);
-
-    // DEBUG OVERLAY — remove after diagnosis
-    const dbg = document.getElementById('dbg');
-    function updateDbg() {
-      const v = portraitMQ.matches ? vidP : vidL;
-      const id = portraitMQ.matches ? 'vidP' : 'vidL';
-      dbg.innerHTML = [
-        'portrait: ' + portraitMQ.matches,
-        'isMobile: ' + isMobile,
-        id + '.src: ' + (v.currentSrc || v.src || 'EMPTY'),
-        id + '.readyState: ' + v.readyState,
-        id + '.paused: ' + v.paused,
-        id + '.error: ' + (v.error ? v.error.code + ' ' + v.error.message : 'none'),
-        id + '.display: ' + getComputedStyle(v).display,
-        'vidP.display: ' + getComputedStyle(vidP).display,
-        'vidL.display: ' + getComputedStyle(vidL).display,
-      ].join('<br>');
-    }
-    updateDbg();
-    setInterval(updateDbg, 1000);
-    [vidL, vidP].forEach(v => v.addEventListener('error', updateDbg));
 
     if (isMobile) {
       [vidL, vidP].forEach(v => {
