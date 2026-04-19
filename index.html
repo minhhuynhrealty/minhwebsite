@@ -657,6 +657,12 @@
     }
     portraitMQ.addEventListener('change', syncVideos);
 
+    // Kick off play as soon as enough data is available
+    vidP.addEventListener('canplay', () => vidP.play().catch(() => {}), { once: true });
+    vidL.addEventListener('canplay', () => vidL.play().catch(() => {}), { once: true });
+    vidP.play().catch(() => {});
+    vidL.play().catch(() => {});
+
     if (isMobile) {
       [vidL, vidP].forEach(v => {
         v.addEventListener('timeupdate', () => {
