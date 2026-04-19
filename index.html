@@ -641,6 +641,7 @@
       const current = vid1.currentSrc || '';
       if (!current.endsWith(src)) {
         vid1.src = src;
+        vid1.load();
         vid1.play().catch(() => {});
       }
     }
