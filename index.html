@@ -92,7 +92,11 @@
     .hero {
       position: relative;
       height: 100vh;
+      height: 100svh;
       overflow: hidden;
+    }
+    @supports (-webkit-touch-callout: none) {
+      .hero { height: -webkit-fill-available; }
     }
     .hero video {
       position: absolute;
@@ -478,7 +482,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <video id="vid1" muted playsinline webkit-playsinline autoplay preload="auto">
+    <video id="vid1" muted playsinline webkit-playsinline autoplay loop preload="auto">
       <source src="Building Video.mp4" type="video/mp4" />
     </video>
     <video id="vid2" muted playsinline preload="auto">
@@ -656,13 +660,7 @@
     vid1.addEventListener('timeupdate', onTimeUpdate);
     vid2.addEventListener('timeupdate', onTimeUpdate);
 
-    function startPlayback() {
-      vid1.play().catch(() => {});
-    }
-
-    vid1.addEventListener('canplaythrough', startPlayback, { once: true });
-    vid1.load();
-    startPlayback();
+    vid1.play().catch(() => {});
 
     // Fallback: start on first touch (iOS Low Power Mode / strict autoplay policy)
     document.addEventListener('touchstart', function() {
