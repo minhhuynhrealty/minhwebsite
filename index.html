@@ -92,11 +92,8 @@
     .hero {
       position: relative;
       height: 100vh;
-      height: 100svh;
+      height: 100dvh;
       overflow: hidden;
-    }
-    @supports (-webkit-touch-callout: none) {
-      .hero { height: -webkit-fill-available; }
     }
     .hero video {
       position: absolute;
@@ -633,32 +630,41 @@
   </footer>
 
   <script>
-    // Seamless dual-video crossfade loop
     const vid1 = document.getElementById('vid1');
     const vid2 = document.getElementById('vid2');
-    const CROSSFADE = 0.8; // seconds overlap before end
-    let active = vid1, standby = vid2, crossfading = false;
+    const isMobile = window.matchMedia('(max-width: 900px)').matches || ('ontouchstart' in window);
 
-    function onTimeUpdate(e) {
-      if (e.target !== active || crossfading || !active.duration) return;
-      const remaining = active.duration - active.currentTime;
-      if (remaining <= CROSSFADE) {
-        crossfading = true;
-        standby.currentTime = 0;
-        standby.play();
-        active.style.opacity = '0';
-        standby.style.opacity = '1';
-        setTimeout(() => {
-          active.pause();
-          active.currentTime = 0;
-          [active, standby] = [standby, active];
-          crossfading = false;
-        }, (CROSSFADE + 0.15) * 1000);
+    if (!isMobile) {
+      // Desktop: seamless dual-video crossfade loop
+      const CROSSFADE = 0.8;
+      let active = vid1, standby = vid2, crossfading = false;
+
+      function onTimeUpdate(e) {
+        if (e.target !== active || crossfading || !active.duration) return;
+        const remaining = active.duration - active.currentTime;
+        if (remaining <= CROSSFADE) {
+          crossfading = true;
+          standby.currentTime = 0;
+          standby.play().then(() => {
+            active.style.opacity = '0';
+            standby.style.opacity = '1';
+            setTimeout(() => {
+              active.pause();
+              active.currentTime = 0;
+              [active, standby] = [standby, active];
+              crossfading = false;
+            }, (CROSSFADE + 0.15) * 1000);
+          }).catch(() => {
+            // standby play blocked — let loop attribute handle it
+            crossfading = false;
+          });
+        }
       }
-    }
 
-    vid1.addEventListener('timeupdate', onTimeUpdate);
-    vid2.addEventListener('timeupdate', onTimeUpdate);
+      vid1.removeAttribute('loop');
+      vid1.addEventListener('timeupdate', onTimeUpdate);
+      vid2.addEventListener('timeupdate', onTimeUpdate);
+    }
 
     vid1.play().catch(() => {});
 
