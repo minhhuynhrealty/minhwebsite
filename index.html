@@ -480,7 +480,6 @@
   <!-- HERO -->
   <section class="hero">
     <video id="vid1" muted playsinline webkit-playsinline autoplay loop preload="auto">
-      <source media="(max-width: 900px)" src="Building Video S.mp4" type="video/mp4" />
       <source src="Building Video.mp4" type="video/mp4" />
     </video>
     <video id="vid2" muted playsinline preload="auto">
@@ -634,6 +633,19 @@
     const vid1 = document.getElementById('vid1');
     const vid2 = document.getElementById('vid2');
     const isMobile = window.matchMedia('(max-width: 900px)').matches || ('ontouchstart' in window);
+
+    // Swap video source based on orientation so portrait screens get the 9:16 video
+    const portraitMQ = window.matchMedia('(orientation: portrait)');
+    function updateVideoSrc() {
+      const src = portraitMQ.matches ? 'Building Video S.mp4' : 'Building Video.mp4';
+      const current = vid1.currentSrc || '';
+      if (!current.endsWith(src)) {
+        vid1.src = src;
+        vid1.play().catch(() => {});
+      }
+    }
+    updateVideoSrc();
+    portraitMQ.addEventListener('change', updateVideoSrc);
 
     if (isMobile) {
       // Jump back just before the end to avoid the black-frame stutter from loop attribute
