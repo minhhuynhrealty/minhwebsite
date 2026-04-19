@@ -641,8 +641,8 @@
       const current = vid1.currentSrc || '';
       if (!current.endsWith(src)) {
         vid1.src = src;
+        vid1.addEventListener('canplay', () => vid1.play().catch(() => {}), { once: true });
         vid1.load();
-        vid1.play().catch(() => {});
       }
     }
     updateVideoSrc();
