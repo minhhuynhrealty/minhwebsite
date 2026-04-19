@@ -665,8 +665,9 @@
 
     if (isMobile) {
       [vidL, vidP].forEach(v => {
+        v.removeAttribute('loop');
         v.addEventListener('timeupdate', () => {
-          if (v.duration && v.currentTime >= v.duration - 0.3) v.currentTime = 0;
+          if (v.duration && v.currentTime >= v.duration - 0.5) v.currentTime = 0;
         });
       });
     } else {
