@@ -478,7 +478,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <video id="vid1" muted playsinline preload="auto">
+    <video id="vid1" muted playsinline autoplay preload="auto">
       <source src="Building Video.mp4" type="video/mp4" />
     </video>
     <video id="vid2" muted playsinline preload="auto">
@@ -655,7 +655,7 @@
 
     vid1.addEventListener('timeupdate', onTimeUpdate);
     vid2.addEventListener('timeupdate', onTimeUpdate);
-    vid1.play();
+    vid1.play().catch(() => {});
 
     // Nav scroll effect
     const nav = document.getElementById('nav');
