@@ -105,6 +105,13 @@
       transition: opacity 0.8s ease;
     }
     #vid2 { opacity: 0; }
+
+    @media (orientation: portrait) {
+      #vid-landscape, #vid2 { display: none; }
+    }
+    @media (orientation: landscape) {
+      #vid-portrait { display: none; }
+    }
     .hero-scroll {
       position: absolute;
       bottom: 36px;
@@ -479,8 +486,12 @@
 
   <!-- HERO -->
   <section class="hero">
-    <video id="vid1" muted playsinline webkit-playsinline autoplay loop preload="auto"></video>
-    <script>document.getElementById('vid1').src = window.matchMedia('(orientation: portrait)').matches ? 'Building Video S.mp4' : 'Building Video.mp4';</script>
+    <video id="vid-landscape" muted playsinline webkit-playsinline autoplay loop preload="auto">
+      <source src="Building Video.mp4" type="video/mp4" />
+    </video>
+    <video id="vid-portrait" muted playsinline webkit-playsinline autoplay loop preload="auto">
+      <source src="Building Video S.mp4" type="video/mp4" />
+    </video>
     <video id="vid2" muted playsinline preload="auto">
       <source src="Building Video.mp4" type="video/mp4" />
     </video>
@@ -629,25 +640,32 @@
   </footer>
 
   <script>
-    const vid1 = document.getElementById('vid1');
+    const vidL = document.getElementById('vid-landscape');
+    const vidP = document.getElementById('vid-portrait');
     const vid2 = document.getElementById('vid2');
     const isMobile = window.matchMedia('(max-width: 900px)').matches || ('ontouchstart' in window);
     const portraitMQ = window.matchMedia('(orientation: portrait)');
 
-    // On orientation change (a user gesture), swap the src and replay
-    portraitMQ.addEventListener('change', () => {
-      const src = portraitMQ.matches ? 'Building Video S.mp4' : 'Building Video.mp4';
-      vid1.src = src;
-      vid1.addEventListener('canplay', () => vid1.play().catch(() => {}), { once: true });
-    });
+    function syncVideos() {
+      if (portraitMQ.matches) {
+        vidL.pause();
+        if (vidP.paused) vidP.play().catch(() => {});
+      } else {
+        vidP.pause();
+        if (vidL.paused) vidL.play().catch(() => {});
+      }
+    }
+    portraitMQ.addEventListener('change', syncVideos);
 
     if (isMobile) {
-      vid1.addEventListener('timeupdate', () => {
-        if (vid1.duration && vid1.currentTime >= vid1.duration - 0.3) vid1.currentTime = 0;
+      [vidL, vidP].forEach(v => {
+        v.addEventListener('timeupdate', () => {
+          if (v.duration && v.currentTime >= v.duration - 0.3) v.currentTime = 0;
+        });
       });
     } else {
       const CROSSFADE = 0.8;
-      let active = vid1, standby = vid2, crossfading = false;
+      let active = vidL, standby = vid2, crossfading = false;
 
       function onTimeUpdate(e) {
         if (e.target !== active || crossfading || !active.duration) return;
@@ -670,14 +688,15 @@
         }
       }
 
-      vid1.removeAttribute('loop');
-      vid1.addEventListener('timeupdate', onTimeUpdate);
+      vidL.removeAttribute('loop');
+      vidL.addEventListener('timeupdate', onTimeUpdate);
       vid2.addEventListener('timeupdate', onTimeUpdate);
     }
 
     // Fallback: start on first touch (iOS Low Power Mode / strict autoplay policy)
     document.addEventListener('touchstart', () => {
-      if (vid1.paused) vid1.play().catch(() => {});
+      const active = portraitMQ.matches ? vidP : vidL;
+      if (active.paused) active.play().catch(() => {});
     }, { once: true, passive: true });
 
     // Nav scroll effect
