@@ -480,9 +480,9 @@
       .testi-grid { grid-template-columns: 1fr 1fr; }
       .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
       .footer-links { gap: 2rem; }
-      .hero-search { flex-wrap: nowrap; }
-      .hero-search-select { display: none; }
-      .hero-search-input { border-right: none; }
+      .hero-search-select[name="property_type"],
+      .hero-search-select[name="min_price"],
+      .hero-search-select[name="max_price"] { display: none; }
     }
     @media (max-width: 600px) {
       nav { padding: 1rem 5%; }
@@ -496,8 +496,12 @@
       .footer-top { flex-direction: column; }
       .footer-links { flex-direction: column; gap: 1.5rem; }
       .hero-content { padding-top: 4rem; }
-      .hero-search { margin-top: 1rem; }
-      .hero-search-btn { padding: 0.95rem 1rem; }
+      .hero-buttons { display: none; }
+      .hero-search { flex-wrap: wrap; margin-top: 1rem; }
+      .hero-search-input { flex: 1 1 100%; border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); }
+      .hero-search-select[name="type"],
+      .hero-search-select[name="beds"] { flex: 1 1 auto; }
+      .hero-search-btn { flex: 0 0 auto; padding: 0.95rem 1rem; }
     }
   </style>
 </head>
