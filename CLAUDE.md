@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-A static single-page marketing website for Zarklow AI — an AI consulting company. The entire site lives in `index.html` with no build tooling, no framework, and no backend. The video asset (`Building Video.mp4`) must remain in the same directory as `index.html`.
+A static single-page marketing website for Minh — a real estate agent. The entire site lives in `index.html` with no build tooling, no framework, and no backend. Any video asset must remain in the same directory as `index.html`.
 
 ## Running Locally
 
@@ -22,13 +22,7 @@ Everything — HTML, CSS, and JS — is in a single `index.html` file. Key desig
 
 ## Sections (in order)
 
-1. Fixed navigation with CTA
-2. Hero — dual-video background, scroll indicator
-3. Mission — reveal-animated value props
-4. Services — 4-card grid
-5. Process — 4-step flow with animated connecting line
-6. Audit CTA — lead gen form
-7. Footer
+TBD — sections will be defined as the site is built out for Minh.
 
 ## Skill Files
 

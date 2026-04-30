@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Intake Form — Minh Huynh Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:          #05080f;
+      --bg-card:     #0b1120;
+      --blue:        #1a6eff;
+      --blue-dark:   #0d4fd4;
+      --blue-glow:   rgba(26,110,255,0.25);
+      --white:       #ffffff;
+      --off-white:   #e8edf5;
+      --muted:       #8494ae;
+      --border:      rgba(255,255,255,0.08);
+      --border-blue: rgba(26,110,255,0.3);
+      --font:        'Inter', system-ui, sans-serif;
+      --transition:  0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5%;
+      background: rgba(5,8,15,0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-logo img { height: 56px; width: auto; display: block; }
+    .nav-brand { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-brand-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
+    .nav-brokerage { height: 30px; flex-shrink: 0; }
+    .nav-brokerage img { display: block; height: 150px; width: auto; margin-top: -52px; filter: brightness(0) invert(1); }
+    .nav-back {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      font-weight: 500; letter-spacing: 0.02em; transition: color var(--transition);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .nav-back:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue); color: var(--white); border: none;
+      padding: 0.6rem 1.4rem; border-radius: 6px; font-size: 0.875rem;
+      font-weight: 600; font-family: var(--font); cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 8rem 5% 4rem;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .page-header .section-tag {
+      display: inline-block; color: var(--blue); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .page-header p {
+      color: var(--muted); font-size: 1.05rem; max-width: 520px;
+      line-height: 1.7; margin: 0 auto;
+    }
+
+    /* FORM AREA */
+    .form-page { padding: 4rem 5% 6rem; }
+    .form-wrap {
+      max-width: 720px; margin: 0 auto;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.5rem;
+    }
+
+    /* FORM ELEMENTS */
+    .btn-primary {
+      background: var(--blue); color: var(--white); border: none;
+      padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem;
+      font-weight: 600; font-family: var(--font); cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(26,110,255,0.35);
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,110,255,0.5); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: var(--font); font-size: 0.95rem;
+      outline: none; transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: var(--bg-card); }
+    .form-submit { width: 100%; }
+    .form-radio-group, .form-check-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.1rem; }
+    .form-radio-item, .form-check-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.55rem 0.9rem; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; font-size: 0.88rem; color: var(--off-white);
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .form-radio-item:hover, .form-check-item:hover { border-color: var(--blue); }
+    .form-radio-item input, .form-check-item input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+    .address-fields { display: flex; flex-direction: column; gap: 0.6rem; }
+    .address-fields .form-row { margin-bottom: 0; }
+    .address-fields input {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.75rem 1rem; color: var(--white); font-family: var(--font);
+      font-size: 0.95rem; outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+    .address-fields input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow); }
+    .form-success {
+      display: none; text-align: center; padding: 3rem 0;
+      color: var(--off-white); font-size: 1rem;
+    }
+    .form-success .success-icon {
+      width: 56px; height: 56px; background: var(--blue-glow);
+      border: 2px solid var(--blue); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .form-success .success-icon svg { width: 28px; height: 28px; color: var(--blue); }
+    .form-success strong { display: block; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+    /* FOOTER */
+    footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 3rem 5% 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem;
+      color: var(--muted); font-size: 0.8rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+    .license-badge {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem; border-radius: 50px;
+      font-size: 0.75rem; color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .form-wrap { padding: 1.5rem; }
+      .nav-back span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand">
+      <a href="index.html" class="nav-logo">
+        <img src="MinhHuynh_logo_white.png-2.webp" alt="Minh Huynh Real Estate">
+      </a>
+      <div class="nav-brand-divider"></div>
+      <div class="nav-brokerage">
+        <img src="FG.png" alt="Fulton Grace Realty">
+      </div>
+    </div>
+    <a href="index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Back to Site</span>
+    </a>
+    <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <div class="page-header">
+    <div class="section-tag">Seller Intake</div>
+    <h1>Let's Get Your Home Sold</h1>
+    <p>Tell Minh about your property and he'll be in touch within 24 hours to start the selling process.</p>
+  </div>
+
+  <div class="form-page">
+    <div class="form-wrap">
+      <form id="seller-form" novalidate>
+        <input type="hidden" name="form_type" value="seller">
+
+        <!-- Name -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Doe" required>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(312) 555-0000">
+          </div>
+        </div>
+
+        <!-- Property Address -->
+        <div class="form-group">
+          <label>Property Address</label>
+          <div class="address-fields">
+            <input type="text" id="addr_street" name="addr_street" placeholder="Street Address">
+            <input type="text" id="addr_street2" name="addr_street2" placeholder="Street Address Line 2">
+            <div class="form-row">
+              <input type="text" id="addr_city" name="addr_city" placeholder="City">
+              <input type="text" id="addr_state" name="addr_state" placeholder="State / Province">
+            </div>
+            <div style="max-width:50%">
+              <input type="text" id="addr_zip" name="addr_zip" placeholder="Postal / Zip">
+            </div>
+          </div>
+        </div>
+
+        <!-- Property Type -->
+        <div class="form-group">
+          <label>Property Type</label>
+          <div class="form-radio-group">
+            <label class="form-radio-item"><input type="radio" name="property_type" value="single-family"> Single Family Home</label>
+            <label class="form-radio-item"><input type="radio" name="property_type" value="condominium"> Condominium</label>
+            <label class="form-radio-item"><input type="radio" name="property_type" value="townhouse"> Townhouse</label>
+            <label class="form-radio-item"><input type="radio" name="property_type" value="multi-family"> Multi-Family Home</label>
+            <label class="form-radio-item"><input type="radio" name="property_type" value="land"> Land</label>
+            <label class="form-radio-item"><input type="radio" name="property_type" value="commercial"> Commercial Property</label>
+          </div>
+        </div>
+
+        <!-- Property Details -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bedrooms">Number of Bedrooms</label>
+            <input type="number" id="bedrooms" name="bedrooms" placeholder="e.g. 3" min="0">
+          </div>
+          <div class="form-group">
+            <label for="bathrooms">Number of Bathrooms</label>
+            <input type="number" id="bathrooms" name="bathrooms" placeholder="e.g. 2" min="0" step="0.5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sqft">Square Footage</label>
+            <input type="number" id="sqft" name="sqft" placeholder="e.g. 1500" min="0">
+          </div>
+          <div class="form-group">
+            <label for="year_built">Year Built</label>
+            <input type="number" id="year_built" name="year_built" placeholder="e.g. 2005" min="1800" max="2026">
+          </div>
+        </div>
+
+        <!-- Reason for Selling -->
+        <div class="form-group">
+          <label for="reason">Reason for Selling</label>
+          <textarea id="reason" name="reason" placeholder="Tell Minh why you're looking to sell..."></textarea>
+        </div>
+
+        <!-- Additional Comments -->
+        <div class="form-group">
+          <label for="additional_info">Additional Comments or Information</label>
+          <textarea id="additional_info" name="additional_info" placeholder="Anything else Minh should know..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary form-submit">Send Message</button>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <strong>Message Sent!</strong>
+        <p>Thanks for reaching out. Minh will be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2026 Minh Huynh Real Estate. All rights reserved.</p>
+        <span class="license-badge">Illinois License #475.123456</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('seller-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        await fetch('https://hook.us2.make.com/qokqnrpy6o85uybxade94q3ophnofx29', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+      } catch (err) {}
+      form.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

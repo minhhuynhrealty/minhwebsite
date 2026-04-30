@@ -1,718 +1,1403 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zarklow AI — Full-Stack AI Solutions Partner</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh Huynh — Real Estate Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg:       #07090F;
-      --surface:  #0E1117;
-      --blue:     #00AAFF;
-      --amber:    #FFB347;
-      --text:     #F0F4FF;
-      --muted:    #7A8494;
-      --border:   rgba(0,170,255,0.15);
+      --bg:          #05080f;
+      --bg-card:     #0b1120;
+      --blue:        #1a6eff;
+      --blue-dark:   #0d4fd4;
+      --blue-glow:   rgba(26,110,255,0.25);
+      --white:       #ffffff;
+      --off-white:   #e8edf5;
+      --muted:       #8494ae;
+      --border:      rgba(255,255,255,0.08);
+      --border-blue: rgba(26,110,255,0.3);
+      --font:        'Inter', system-ui, sans-serif;
+      --transition:  0.35s cubic-bezier(0.4,0,0.2,1);
     }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
+      color: var(--white);
+      font-family: var(--font);
       font-size: 16px;
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* ── NAV ── */
+    /* ── NAV ───────────────────────────────────────── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 48px;
-      transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.3s ease;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5%;
+      transition: background var(--transition), backdrop-filter var(--transition);
     }
     nav.scrolled {
-      background: rgba(7,9,15,0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 14px 48px;
+      background: rgba(5,8,15,0.92);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.3px;
-      color: var(--text);
-      text-decoration: none;
+    .nav-logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-logo img { height: 56px; width: auto; display: block; }
+    .nav-brand { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-brand-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
+    .nav-brokerage {
+      height: 30px; flex-shrink: 0;
     }
-    .nav-logo span { color: var(--blue); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      list-style: none;
-    }
+    .nav-brokerage img { display: block; height: 150px; width: auto; margin-top: -52px; filter: brightness(0) invert(1); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      transition: color 0.2s;
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      font-weight: 500; letter-spacing: 0.02em; transition: color var(--transition);
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--white); }
     .nav-cta {
-      background: var(--blue);
-      color: #07090F !important;
-      padding: 9px 20px;
-      border-radius: 100px;
-      font-weight: 600 !important;
-      font-size: 13px !important;
-      transition: box-shadow 0.2s, transform 0.2s !important;
+      background: var(--blue); color: var(--white); border: none;
+      padding: 0.6rem 1.4rem; border-radius: 6px; font-size: 0.875rem;
+      font-weight: 600; font-family: var(--font); cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      text-decoration: none;
     }
-    .nav-cta:hover {
-      box-shadow: 0 0 20px rgba(0,170,255,0.45);
-      transform: translateY(-1px);
-      color: #07090F !important;
+    .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .nav-form-links { display: flex; gap: 0.5rem; align-items: center; }
+    .nav-form-link {
+      color: var(--off-white); text-decoration: none; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.04em; padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border); border-radius: 6px;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+      white-space: nowrap;
     }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-    }
-    .hero video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.8s ease;
-    }
-    #vid2 { opacity: 0; }
-
-    @media (orientation: portrait) {
-      #vid-landscape, #vid2 { display: none; }
-    }
-    @media (orientation: landscape) {
-      #vid-portrait { display: none; }
-    }
-    .hero-scroll {
-      position: absolute;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: rgba(240,244,255,0.5);
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      font-family: 'Inter', sans-serif;
-    }
-    .hero-scroll svg {
-      animation: bounce 1.8s ease-in-out infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); opacity: 0.5; }
-      50% { transform: translateY(6px); opacity: 1; }
+    .nav-form-link:hover { border-color: var(--blue); color: var(--white); background: var(--blue-glow); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px;
     }
 
-    /* ── SECTIONS ── */
-    section {
-      padding: 120px 48px;
+    /* ── HERO ──────────────────────────────────────── */
+    #hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; overflow: hidden;
     }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
+    .hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
     }
-    .section-rule {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-      margin: 0;
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(5,8,15,0.75) 0%,
+        rgba(5,8,15,0.45) 55%,
+        rgba(5,8,15,0.15) 100%
+      );
     }
-    .eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 20px;
+    .hero-content {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 2; padding: 0 5%;
+      display: flex; flex-direction: column; align-items: flex-start;
+      justify-content: center; padding-top: 5rem;
     }
-    h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: clamp(32px, 4vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.5px;
-      color: var(--text);
-      margin-bottom: 20px;
+    .hero-text { }
+    .hero-label {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem;
     }
-    .lead {
-      font-size: 17px;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 620px;
+    .hero-h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 800;
+      line-height: 1.1; letter-spacing: -0.03em;
+    }
+    .hero-h1 .blue { color: var(--blue); }
+    .hero-subtitle {
+      color: rgba(255,255,255,0.7); font-size: 1rem; font-weight: 400;
+      margin-top: 0.65rem; letter-spacing: 0.01em;
+    }
+    .hero-search {
+      display: flex; align-items: stretch; flex-wrap: wrap;
+      background: rgba(255,255,255,0.97);
+      border-radius: 7px; overflow: hidden;
+      width: 100%; max-width: 980px;
+      margin-top: 1.75rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    }
+    .hero-search-input {
+      flex: 1; border: none; background: transparent;
+      color: #111; padding: 0.95rem 1.1rem;
+      font-size: 0.88rem; font-family: var(--font); outline: none;
+      border-right: 1px solid rgba(0,0,0,0.1); min-width: 140px;
+    }
+    .hero-search-input::placeholder { color: #999; }
+    .hero-search-select {
+      border: none; border-right: 1px solid rgba(0,0,0,0.1);
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 0.55rem center;
+      color: #555; padding: 0.95rem 1.5rem 0.95rem 0.8rem;
+      font-size: 0.82rem; font-family: var(--font); outline: none;
+      cursor: pointer; min-width: 0; flex-shrink: 1;
+      -webkit-appearance: none; appearance: none;
+    }
+    .hero-search-select option { background: #fff; color: #111; }
+    .hero-search-btn {
+      background: #111827; color: #fff; border: none;
+      padding: 0.95rem 1.4rem; font-weight: 700;
+      font-size: 0.775rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--font); cursor: pointer; flex-shrink: 0;
+      transition: background var(--transition); white-space: nowrap;
+    }
+    .hero-search-btn:hover { background: var(--blue); }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
+    .btn-primary {
+      background: var(--blue); color: var(--white); border: none;
+      padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem;
+      font-weight: 600; font-family: var(--font); cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(26,110,255,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark); transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(26,110,255,0.5);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem;
+      font-weight: 500; font-family: var(--font); cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--blue); background: var(--blue-glow);
+      transform: translateY(-2px);
     }
 
-    /* ── FADE-IN ANIMATION ── */
+    /* ── STATS BAR ─────────────────────────────────── */
+    #stats {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 5%;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2.5rem; font-weight: 800; color: var(--white);
+      letter-spacing: -0.04em; line-height: 1;
+    }
+    .stat-number span { color: var(--blue); }
+    .stat-label {
+      font-size: 0.8rem; color: var(--muted); font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.4rem;
+    }
+
+    /* ── SECTION COMMONS ───────────────────────────── */
+    section { padding: 6rem 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; color: var(--blue); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-lead {
+      color: var(--muted); font-size: 1.05rem; max-width: 560px;
+      line-height: 1.7; margin-bottom: 3rem;
+    }
+
+    /* reveal animations */
     .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
     .reveal-delay-4 { transition-delay: 0.4s; }
 
-    /* ── MISSION ── */
-    .mission {
-      background: var(--bg);
-      text-align: center;
+    /* ── ABOUT ─────────────────────────────────────── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
     }
-    .mission .lead {
-      margin: 0 auto;
-      max-width: 560px;
-      font-size: 18px;
+    .about-img-wrap {
+      position: relative; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 4/3;
     }
+    .about-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .about-img-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: var(--blue); color: var(--white);
+      padding: 0.7rem 1.2rem; border-radius: 10px;
+      font-size: 0.85rem; font-weight: 700; line-height: 1.3;
+    }
+    .about-img-badge strong { display: block; font-size: 1.4rem; }
+    .about-text { }
+    .about-text .section-lead { margin-bottom: 1.5rem; }
+    .about-facts { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .about-fact {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+    }
+    .about-fact-icon {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--blue-glow);
+      border: 1px solid var(--border-blue); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .about-fact-icon svg { width: 12px; height: 12px; color: var(--blue); }
+    .about-fact p { color: var(--off-white); font-size: 0.95rem; }
 
-    /* ── SERVICES ── */
-    .services { background: var(--surface); }
+    /* ── SERVICES ──────────────────────────────────── */
+    #services { background: var(--bg-card); }
     .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 56px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
     }
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    .service-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem; position: relative; overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      text-decoration: none; color: inherit; display: block;
     }
-    .card:hover {
-      border-color: rgba(0,170,255,0.4);
-      box-shadow: 0 0 32px rgba(0,170,255,0.08);
-      transform: translateY(-3px);
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--blue); transform: scaleX(0); transform-origin: left;
+      transition: transform var(--transition);
     }
-    .card-icon {
-      font-size: 28px;
-      margin-bottom: 20px;
-      color: var(--blue);
-      display: block;
+    .service-card:hover {
+      border-color: var(--border-blue); transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(26,110,255,0.12);
     }
-    .card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 20px;
-      letter-spacing: -0.2px;
-      margin-bottom: 12px;
-      color: var(--text);
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 48px; height: 48px; background: var(--blue-glow);
+      border: 1px solid var(--border-blue); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
     }
-    .card p {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
+    .service-icon svg { width: 24px; height: 24px; color: var(--blue); }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
 
-    /* ── PROCESS ── */
-    .process { background: var(--bg); }
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      margin-top: 64px;
-      position: relative;
+    /* ── FEATURED ──────────────────────────────────── */
+    #featured { background: var(--bg); }
+    .featured-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
     }
-    .process-steps::before {
-      content: '';
-      position: absolute;
-      top: 28px;
-      left: calc(12.5% + 12px);
-      right: calc(12.5% + 12px);
-      height: 1px;
-      background: linear-gradient(90deg, var(--blue) 0%, rgba(0,170,255,0.2) 100%);
+    .listing-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
     }
-    .step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 0 20px;
+    .listing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(26,110,255,0.1);
     }
-    .step-num {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 1px solid var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--blue);
-      background: var(--bg);
-      position: relative;
-      z-index: 1;
-      margin-bottom: 28px;
+    .listing-card.featured-main { grid-row: span 2; }
+    .listing-img {
+      width: 100%; object-fit: cover; display: block;
     }
-    .step h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 17px;
-      color: var(--text);
-      margin-bottom: 10px;
+    .listing-card.featured-main .listing-img { height: 380px; }
+    .listing-card:not(.featured-main) .listing-img { height: 240px; }
+    .listing-body { padding: 1.5rem; }
+    .listing-tag {
+      display: inline-block; background: var(--blue-glow);
+      border: 1px solid var(--border-blue); color: var(--blue);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 50px;
+      margin-bottom: 0.75rem;
     }
-    .step p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
+    .listing-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .listing-body .listing-loc {
+      color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem;
     }
+    .listing-price {
+      font-size: 1.3rem; font-weight: 800; color: var(--blue);
+      letter-spacing: -0.02em;
+    }
+    .listing-details {
+      display: flex; gap: 1.25rem; margin-top: 0.75rem;
+      color: var(--muted); font-size: 0.8rem;
+    }
+    .listing-details span { display: flex; align-items: center; gap: 0.3rem; }
+    .listing-btn {
+      display: inline-block; margin-top: 1.25rem;
+      padding: 0.6rem 1.4rem; border-radius: 50px;
+      background: var(--blue); color: #fff; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .listing-btn:hover { opacity: 0.82; }
+    .featured-grid.featured-single {
+      grid-template-columns: 1fr; max-width: 720px;
+      margin-left: auto; margin-right: auto;
+    }
+    .featured-grid.featured-single .listing-card.featured-main { grid-row: auto; }
+    .featured-grid.featured-single .listing-card .listing-img { height: 340px; }
+    .featured-cta { text-align: center; margin-top: 2.5rem; }
 
-    /* ── AUDIT CTA ── */
-    .audit {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* ── TESTIMONIALS ──────────────────────────────── */
+    #testimonials { background: var(--bg-card); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
     }
-    .audit-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
+    .testi-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
     }
-    .audit-left h2 { margin-bottom: 16px; }
-    .audit-left .lead { margin-bottom: 36px; }
-    .audit-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+    .testi-stars svg { width: 16px; height: 16px; fill: var(--blue); color: var(--blue); }
+    .testi-card blockquote {
+      color: var(--off-white); font-size: 0.9rem; line-height: 1.7;
+      font-style: italic; margin-bottom: 1.25rem;
     }
-    .audit-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.5;
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--blue-glow); border: 2px solid var(--border-blue);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: var(--blue); flex-shrink: 0;
     }
-    .audit-list li::before {
-      content: '→';
-      color: var(--blue);
-      font-weight: 600;
-      flex-shrink: 0;
-      margin-top: 1px;
+    .testi-name { font-weight: 600; font-size: 0.9rem; }
+    .testi-role { color: var(--muted); font-size: 0.8rem; }
+
+    /* ── CONTACT ───────────────────────────────────── */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;
     }
-    .audit-form {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px;
+    .contact-info { }
+    .contact-info .section-lead { margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
     }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .contact-item-icon {
+      width: 44px; height: 44px; background: var(--blue-glow);
+      border: 1px solid var(--border-blue); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
+    .contact-item-icon svg { width: 20px; height: 20px; color: var(--blue); }
+    .contact-item-text p:first-child { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .contact-item-text p:last-child { font-weight: 500; color: var(--white); }
+    .contact-form { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: var(--font); font-size: 0.95rem;
+      outline: none; transition: border-color var(--transition), box-shadow var(--transition);
     }
-    .form-group label {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow);
     }
-    .form-group input,
-    .form-group textarea {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 16px;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      width: 100%;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: rgba(0,170,255,0.5);
-      box-shadow: 0 0 0 3px rgba(0,170,255,0.08);
-    }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: rgba(122,132,148,0.6); }
     .form-group textarea { resize: vertical; min-height: 110px; }
-    .btn-submit {
-      width: 100%;
-      background: var(--blue);
-      color: #07090F;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.01em;
-      border: none;
-      border-radius: 10px;
-      padding: 15px;
-      cursor: pointer;
-      transition: box-shadow 0.25s, transform 0.2s;
-      margin-top: 4px;
-    }
-    .btn-submit:hover {
-      box-shadow: 0 0 28px rgba(0,170,255,0.4);
-      transform: translateY(-1px);
-    }
+    .form-group select option { background: var(--bg-card); }
+    .form-submit { width: 100%; }
     .form-success {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 48px 24px;
-      gap: 16px;
+      display: none; text-align: center; padding: 2rem 0;
+      color: var(--off-white); font-size: 1rem;
     }
-    .form-success .check {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(0,170,255,0.1);
-      border: 1px solid var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
+    .form-success .success-icon {
+      width: 56px; height: 56px; background: var(--blue-glow);
+      border: 2px solid var(--blue); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
     }
-    .form-success h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
-      font-weight: 600;
-    }
-    .form-success p { color: var(--muted); font-size: 15px; max-width: 280px; }
+    .form-success .success-icon svg { width: 28px; height: 28px; color: var(--blue); }
+    .form-success strong { display: block; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .form-tabs { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 1.75rem; }
+    .form-tab-btn { flex: 1; padding: 0.7rem 1rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: none; background: transparent; color: var(--muted); cursor: pointer; transition: background var(--transition), color var(--transition); font-family: var(--font); }
+    .form-tab-btn.active { background: var(--blue); color: #fff; }
+    .form-tab-btn:not(.active):hover { background: var(--bg); color: var(--white); }
+    .form-panel { display: none; }
+    .form-panel.active { display: block; }
+    .form-radio-group, .form-check-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.1rem; }
+    .form-radio-item, .form-check-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 0.88rem; color: var(--off-white); transition: border-color var(--transition), background var(--transition); }
+    .form-radio-item:hover, .form-check-item:hover { border-color: var(--blue); }
+    .form-radio-item input, .form-check-item input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+    .address-fields { display: flex; flex-direction: column; gap: 0.6rem; }
+    .address-fields .form-row { margin-bottom: 0; }
+    .address-fields input { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; color: var(--white); font-family: var(--font); font-size: 0.95rem; outline: none; transition: border-color var(--transition), box-shadow var(--transition); width: 100%; box-sizing: border-box; }
+    .address-fields input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow); }
 
-    /* ── FOOTER ── */
+    /* ── FOOTER ────────────────────────────────────── */
     footer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 36px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      padding: 3rem 5% 2rem;
     }
-    .footer-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem;
+      flex-wrap: wrap; gap: 2rem;
     }
-    .footer-logo span { color: var(--blue); }
-    footer p {
-      font-size: 13px;
-      color: var(--muted);
+    .footer-brand .nav-logo { display: inline-flex; margin-bottom: 0.75rem; }
+    .footer-brand .nav-logo img { height: 36px; }
+    .footer-brand p { color: var(--muted); font-size: 0.875rem; max-width: 280px; line-height: 1.6; }
+    .footer-links { display: flex; gap: 4rem; }
+    .footer-links-col h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+    .footer-links-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links-col ul a { color: var(--off-white); text-decoration: none; font-size: 0.875rem; transition: color var(--transition); }
+    .footer-links-col ul a:hover { color: var(--blue); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
     }
-    footer a {
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
+    .footer-bottom p { color: var(--muted); font-size: 0.8rem; }
+    .footer-bottom a { color: var(--blue); text-decoration: none; }
+    .license-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--blue-glow); border: 1px solid var(--border-blue);
+      color: var(--blue); font-size: 0.75rem; font-weight: 600;
+      padding: 0.3rem 0.8rem; border-radius: 50px;
     }
-    footer a:hover { color: var(--blue); }
 
-    /* ── RESPONSIVE ── */
+    /* ── RESPONSIVE ────────────────────────────────── */
     @media (max-width: 900px) {
-      nav { padding: 18px 24px; }
-      nav.scrolled { padding: 12px 24px; }
-      .nav-links { gap: 20px; }
-      .nav-links li:not(:last-child) { display: none; }
-      section { padding: 80px 24px; }
-      .services-grid { grid-template-columns: 1fr; }
-      .process-steps {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      .process-steps::before { display: none; }
-      .audit-inner { grid-template-columns: 1fr; gap: 48px; }
-      .form-row { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 12px; text-align: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap { aspect-ratio: 16/9; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .listing-card.featured-main { grid-row: auto; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-links { gap: 2rem; }
     }
-
     @media (max-width: 600px) {
-      .audit-form { padding: 28px 20px; }
+      nav { padding: 1rem 5%; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      section { padding: 4rem 5%; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .footer-links { flex-direction: column; gap: 1.5rem; }
+      .hero-search { flex-direction: column; border-radius: 7px; }
+      .hero-search-input,
+      .hero-search-select,
+      .hero-search-btn { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08); min-width: 0; width: 100%; }
+      .hero-search-btn { border-bottom: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a href="#" class="nav-logo">Zarklow<span>AI</span></a>
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <a href="#hero" class="nav-logo">
+        <img src="MinhHuynh_logo_white.png-2.webp" alt="Minh Huynh Real Estate">
+      </a>
+      <div class="nav-brand-divider"></div>
+      <div class="nav-brokerage">
+        <img src="FG.png" alt="Fulton Grace Realty">
+      </div>
+    </div>
     <ul class="nav-links">
+      <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#audit" class="nav-cta">Get Free Audit</a></li>
+      <li><a href="#featured">Listings</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+    <div class="nav-form-links">
+      <a href="renter.html" class="nav-form-link">Renter Form</a>
+      <a href="buyer.html" class="nav-form-link">Buyer Form</a>
+      <a href="seller.html" class="nav-form-link">Seller Form</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+    <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <video id="vid-landscape" muted playsinline webkit-playsinline autoplay loop preload="auto">
-      <source src="Building Video.mp4" type="video/mp4" />
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="1777251275229-y8a22zst83.mp4" type="video/mp4">
     </video>
-    <video id="vid-portrait" muted playsinline webkit-playsinline autoplay loop preload="auto">
-      <source src="Building Video S.mp4" type="video/mp4" />
-    </video>
-    <video id="vid2" muted playsinline preload="auto">
-      <source src="Building Video.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-scroll">
-      <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M1 1L8 8L15 1" stroke="rgba(240,244,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Scroll</span>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-label">Licensed Real Estate Agent</div>
+        <h1 class="hero-h1">Minh Huynh<br><span class="blue">Real Estate</span></h1>
+        <p class="hero-subtitle">Hundreds of listings available. Let Minh find the one that's right for you.</p>
+      </div>
+      <form class="hero-search" id="hero-search-form" novalidate>
+        <input type="text" class="hero-search-input" placeholder="Neighborhood, Zip or Address" name="location">
+        <select class="hero-search-select" name="type" aria-label="Listing type">
+          <option value="homes-for-rent">For Rent</option>
+          <option value="homes-for-sale">For Sale</option>
+        </select>
+        <select class="hero-search-select" name="beds" aria-label="Min Bedrooms">
+          <option value="">Any Beds</option>
+          <option value="1">1+ Bed</option>
+          <option value="2">2+ Beds</option>
+          <option value="3">3+ Beds</option>
+          <option value="4">4+ Beds</option>
+          <option value="5">5+ Beds</option>
+        </select>
+        <select class="hero-search-select" name="property_type" aria-label="Property Type">
+          <option value="">Any Type</option>
+          <option value="single-family">House</option>
+          <option value="condo">Condo</option>
+          <option value="townhouse">Townhouse</option>
+          <option value="multi-family">Multi-Family</option>
+          <option value="land">Land</option>
+          <option value="commercial">Commercial</option>
+        </select>
+        <select class="hero-search-select" name="min_price" aria-label="Min Price"></select>
+        <select class="hero-search-select" name="max_price" aria-label="Max Price"></select>
+        <button type="submit" class="hero-search-btn">Search Homes</button>
+      </form>
+      <div class="hero-buttons">
+        <a href="#featured" class="btn-primary">View Listings</a>
+      </div>
     </div>
   </section>
 
-  <div class="section-rule"></div>
+  <!-- ── STATS ── -->
+  <div id="stats">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number">200<span>+</span></div>
+        <div class="stat-label">Homes Sold</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number">12<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">98<span>%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">$180<span>M</span></div>
+        <div class="stat-label">Total Volume Closed</div>
+      </div>
+    </div>
+  </div>
 
-  <!-- MISSION -->
-  <section class="mission">
-    <div class="container">
-      <p class="eyebrow reveal">AI Solutions Partner</p>
-      <h2 class="reveal reveal-delay-1">We don't just deploy AI.<br/>We become part of your team.</h2>
-      <p class="lead reveal reveal-delay-2">
-        Zarklow AI partners with businesses to design, build, and operate AI systems that actually work in the real world. We're not a vendor — we're embedded in your operations, accountable to your outcomes, and in it for the long run.
-      </p>
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <img src="unnamed.jpg" alt="Minh Huynh — Real Estate Agent">
+          <div class="about-img-badge">
+            <strong>#1</strong>
+            Rated Agent<br>in Your Area
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-1">
+          <div class="section-tag">About Minh</div>
+          <h2 class="section-h2">Real Estate Done Right — Every Time</h2>
+          <p class="section-lead">
+            With over a decade of experience in residential and investment real estate,
+            Minh Huynh has built a reputation for unwavering honesty, sharp negotiation,
+            and results that speak for themselves.
+          </p>
+          <div class="about-facts">
+            <div class="about-fact">
+              <div class="about-fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Deep knowledge of local neighborhoods, pricing trends, and off-market opportunities.</p>
+            </div>
+            <div class="about-fact">
+              <div class="about-fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Specialized in luxury residential, first-time buyers, and investment properties.</p>
+            </div>
+            <div class="about-fact">
+              <div class="about-fact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Personal, hands-on service from listing or search to closing day and beyond.</p>
+            </div>
+          </div>
+          <a href="https://www.fultongrace.com/agents/minh-huynh/" target="_blank" rel="noopener noreferrer" class="btn-primary">Work With Minh</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="section-rule"></div>
-
-  <!-- SERVICES -->
-  <section class="services" id="services">
-    <div class="container">
-      <p class="eyebrow reveal">What We Do</p>
-      <h2 class="reveal reveal-delay-1">Full-stack AI.<br/>End to end.</h2>
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">What I Do</div>
+        <h2 class="section-h2">Full-Service Real Estate<br>From Start to Close</h2>
+        <p class="section-lead">Whether you're buying your first home, selling a property, or building an investment portfolio — I've got you covered.</p>
+      </div>
       <div class="services-grid">
-        <div class="card reveal reveal-delay-1">
-          <span class="card-icon">◈</span>
-          <h3>Strategy &amp; Roadmap</h3>
-          <p>We audit your operations and map out a precise AI transformation plan — no fluff, just leverage points with clear ROI projections.</p>
-        </div>
-        <div class="card reveal reveal-delay-2">
-          <span class="card-icon">⚡</span>
-          <h3>Intelligent Automation</h3>
-          <p>From document processing to multi-step workflows, we eliminate the manual work dragging your team down — so they can focus on what matters.</p>
-        </div>
-        <div class="card reveal reveal-delay-3">
-          <span class="card-icon">⬡</span>
-          <h3>Custom AI Development</h3>
-          <p>Purpose-built models, agents, and integrations — designed for your exact data, processes, and goals. Nothing off-the-shelf, nothing wasted.</p>
-        </div>
-        <div class="card reveal reveal-delay-4">
-          <span class="card-icon">∞</span>
-          <h3>Ongoing Partnership</h3>
-          <p>We stay in the loop. Continuous optimization, model monitoring, and adaptation as your business evolves. This is a relationship, not a project.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-rule"></div>
-
-  <!-- PROCESS -->
-  <section class="process" id="process">
-    <div class="container">
-      <p class="eyebrow reveal">How It Works</p>
-      <h2 class="reveal reveal-delay-1">From audit to scale —<br/>we handle every step.</h2>
-      <div class="process-steps">
-        <div class="step reveal reveal-delay-1">
-          <div class="step-num">01</div>
-          <h3>Free Audit</h3>
-          <p>We analyze your operations, identify AI leverage points, and deliver a report within 5 business days.</p>
-        </div>
-        <div class="step reveal reveal-delay-2">
-          <div class="step-num">02</div>
-          <h3>Strategic Roadmap</h3>
-          <p>A prioritized plan: what to automate, what to build, and exactly what ROI to expect from each initiative.</p>
-        </div>
-        <div class="step reveal reveal-delay-3">
-          <div class="step-num">03</div>
-          <h3>Build &amp; Deploy</h3>
-          <p>Our team executes with precision. We build, test, and deploy — with your team involved the whole way.</p>
-        </div>
-        <div class="step reveal reveal-delay-4">
-          <div class="step-num">04</div>
-          <h3>Scale &amp; Optimize</h3>
-          <p>We monitor, iterate, and grow alongside you. As your business evolves, so does your AI infrastructure.</p>
+        <a href="buyer.html" class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Buying a Home</h3>
+          <p>I'll help you navigate every step — from pre-approval and property search to offer strategy and closing — so you land the right home at the right price.</p>
+        </a>
+        <a href="seller.html" class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Selling a Property</h3>
+          <p>Strategic pricing, premium marketing, and expert negotiation to maximize your sale price and minimize time on market. Listings that stand out.</p>
+        </a>
+        <a href="https://www.fultongrace.com/il/?signup=true&agent=MTMzMw" target="_blank" rel="noopener noreferrer" class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Investment Properties</h3>
+          <p>Identify high-yield opportunities, analyze cap rates and ROI, and build a real estate portfolio with a trusted advisor who understands the numbers.</p>
+        </a>
+        <a href="renter.html" class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Renting a Home</h3>
+          <p>Looking for the perfect rental? I'll match you with properties that fit your lifestyle, budget, and timeline — and handle the details so move-in day is stress-free.</p>
+        </a>
+        <a href="renter.html" class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3>Leasing Out</h3>
+          <p>Own a property and want to lease it? I'll handle tenant sourcing, screening, pricing, and lease execution — getting you a qualified renter fast at top-market rent.</p>
+        </a>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Property Management</h3>
+          <p>From rent collection and maintenance coordination to tenant relations and financials — I keep your investment running smoothly so you don't have to.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="section-rule"></div>
-
-  <!-- AUDIT CTA -->
-  <section class="audit" id="audit">
-    <div class="container">
-      <div class="audit-inner">
-        <div class="audit-left">
-          <p class="eyebrow reveal">Get Started</p>
-          <h2 class="reveal reveal-delay-1">Find out exactly where AI can transform your business.</h2>
-          <p class="lead reveal reveal-delay-2">Our free AI audit gives you a clear picture of your automation opportunities — no sales pitch, no obligation. Just actionable insight.</p>
-          <ul class="audit-list reveal reveal-delay-3">
-            <li>Operational bottleneck analysis across your core workflows</li>
-            <li>AI opportunity scoring with estimated impact per initiative</li>
-            <li>Recommended first steps with projected ROI ranges</li>
-          </ul>
+  <!-- ── FEATURED LISTINGS ── -->
+  <section id="featured">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">Featured Listings</div>
+        <h2 class="section-h2">Properties Worth Seeing</h2>
+        <p class="section-lead">A curated selection of current and recent listings across the market.</p>
+      </div>
+      <div class="featured-grid">
+        <div class="listing-card reveal">
+          <img src="4c93d73f-a476-405e-92fe-51b7b3a9cb56.jpeg" alt="675 Old Barrington Road — North Barrington single family home" class="listing-img">
+          <div class="listing-body">
+            <div class="listing-tag">For Sale</div>
+            <h3>675 Old Barrington Road</h3>
+            <p class="listing-loc">📍 North Barrington, IL 60010</p>
+            <div class="listing-price">$2,175,000</div>
+            <div class="listing-details">
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l2 18h16l2-18H2z"/></svg>
+                5 Bed
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 20l4-4 4 4 4-4 4 4"/></svg>
+                4.5 Bath
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                6,507 sqft
+              </span>
+            </div>
+            <a href="https://www.fultongrace.com/home-details/10306612/675-old-barrington-road-north-barrington-60010-il/" target="_blank" rel="noopener noreferrer" class="listing-btn">View Listing →</a>
+          </div>
         </div>
-        <div class="audit-form reveal reveal-delay-2">
-          <form id="audit-form" action="https://hook.us2.make.com/3dxw6wsauht8wudjrr1nf2bcempnsosw" method="POST" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fname">First Name</label>
-                <input type="text" id="fname" name="First Name" placeholder="Jane" required />
-              </div>
-              <div class="form-group">
-                <label for="lname">Last Name</label>
-                <input type="text" id="lname" name="Last Name" placeholder="Smith" required />
-              </div>
+        <div class="listing-card reveal reveal-delay-1">
+          <img src="7b51da7b-94bb-4086-9250-229fe68f6428.jpeg" alt="7179 Ironwood Court — Yorkville new construction single family home" class="listing-img">
+          <div class="listing-body">
+            <div class="listing-tag">For Sale — New Construction</div>
+            <h3>7179 Ironwood Court</h3>
+            <p class="listing-loc">📍 Yorkville, IL 60560</p>
+            <div class="listing-price">$1,499,999</div>
+            <div class="listing-details">
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l2 18h16l2-18H2z"/></svg>
+                5 Bed
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 20l4-4 4 4 4-4 4 4"/></svg>
+                4.5 Bath
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                4,496 sqft
+              </span>
             </div>
-            <div class="form-group">
-              <label for="email">Work Email</label>
-              <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+            <a href="https://www.fultongrace.com/home-details/10557235/7179-ironwood-court-yorkville-60560-il/" target="_blank" rel="noopener noreferrer" class="listing-btn">View Listing →</a>
+          </div>
+        </div>
+        <div class="listing-card reveal reveal-delay-2">
+          <img src="292f3bf2-79db-40c7-a309-a3e0032f9c49.jpeg" alt="401 S Wood Dale Road — Wood Dale single family home" class="listing-img">
+          <div class="listing-body">
+            <div class="listing-tag">For Sale</div>
+            <h3>401 S Wood Dale Road</h3>
+            <p class="listing-loc">📍 Wood Dale, IL 60191</p>
+            <div class="listing-price">$949,900</div>
+            <div class="listing-details">
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l2 18h16l2-18H2z"/></svg>
+                4 Bed
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 20l4-4 4 4 4-4 4 4"/></svg>
+                3 Bath
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                3,054 sqft
+              </span>
             </div>
-            <div class="form-group">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" placeholder="Acme Corp" required />
+            <a href="https://www.fultongrace.com/home-details/10520589/401-s-wood-dale-road-wood-dale-60191-il/" target="_blank" rel="noopener noreferrer" class="listing-btn">View Listing →</a>
+          </div>
+        </div>
+        <div class="listing-card reveal reveal-delay-3">
+          <img src="03511c13-5b44-49e6-943c-f78b35ed732e.jpeg" alt="23 Enclave Court — South Barrington new construction single family home" class="listing-img">
+          <div class="listing-body">
+            <div class="listing-tag">For Sale — New Construction</div>
+            <h3>23 Enclave Court</h3>
+            <p class="listing-loc">📍 South Barrington, IL 60010</p>
+            <div class="listing-price">$2,450,000</div>
+            <div class="listing-details">
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l2 18h16l2-18H2z"/></svg>
+                6 Bed
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 20l4-4 4 4 4-4 4 4"/></svg>
+                6 Bath
+              </span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                10,452 sqft
+              </span>
             </div>
-            <div class="form-group">
-              <label for="challenge">Your Biggest Operational Challenge</label>
-              <textarea id="challenge" name="challenge" placeholder="Describe the manual processes or bottlenecks you're dealing with..." required></textarea>
+            <a href="https://www.fultongrace.com/home-details/10555600/23-enclave-court-south-barrington-60010-il/" target="_blank" rel="noopener noreferrer" class="listing-btn">View Listing →</a>
+          </div>
+        </div>
+      </div>
+      <div class="featured-cta reveal">
+        <a href="https://www.fultongrace.com/il/?signup=true&agent=MTMzMw" target="_blank" rel="noopener noreferrer" class="btn-primary">View All Listings on Fulton Grace</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">Client Reviews</div>
+        <h2 class="section-h2">What My Clients Say</h2>
+        <p class="section-lead">Real words from real people who trusted Minh with one of life's biggest decisions.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <blockquote>"Minh found us our dream home in a competitive market. He was always available, incredibly knowledgeable, and made the whole process stress-free. Couldn't recommend him more highly."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar">JL</div>
+            <div>
+              <div class="testi-name">James & Linda T.</div>
+              <div class="testi-role">First-Time Buyers</div>
             </div>
-            <button type="submit" class="btn-submit">Request My Free Audit →</button>
-          </form>
-          <div class="form-success" id="form-success">
-            <div class="check">✓</div>
-            <h3>You're on the list.</h3>
-            <p>We'll review your submission and be in touch within 24 hours.</p>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <blockquote>"Sold our condo $40k over asking in just 8 days. Minh's marketing strategy and staging advice were spot on. He's the only agent I'll ever use."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar">SR</div>
+            <div>
+              <div class="testi-name">Sarah R.</div>
+              <div class="testi-role">Home Seller</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <blockquote>"As an out-of-state investor, I needed someone I could fully trust. Minh identified properties with excellent ROI potential and guided me through three acquisitions flawlessly."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar">DK</div>
+            <div>
+              <div class="testi-name">David K.</div>
+              <div class="testi-role">Real Estate Investor</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="section-tag">Get In Touch</div>
+          <h2 class="section-h2">Ready to Make<br>Your Move?</h2>
+          <p class="section-lead">
+            Whether you have questions about the market, want to see a property,
+            or are ready to get started — Minh is just a message away.
+          </p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.4 2 2 0 0 1 3.57 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <p>Phone</p>
+                <p>312 970 1214</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <p>Email</p>
+                <p>minh@fultongrace.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <p>Area Served</p>
+                <p>The Greater Chicago Land Area</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form reveal reveal-delay-1" id="contact-form-wrap">
+          <div class="form-tabs">
+            <button class="form-tab-btn active" data-tab="renter">Renter</button>
+            <button class="form-tab-btn" data-tab="buyer">Buyer</button>
+            <button class="form-tab-btn" data-tab="seller">Seller</button>
+          </div>
+
+          <!-- RENTER PANEL -->
+          <div class="form-panel active" id="panel-renter">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fname">First Name</label>
+                  <input type="text" id="fname" name="fname" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                  <label for="lname">Last Name</label>
+                  <input type="text" id="lname" name="lname" placeholder="Doe" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" placeholder="(312) 555-0000">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="move_in_date">Desired Move-In Date</label>
+                  <input type="date" id="move_in_date" name="move_in_date">
+                </div>
+                <div class="form-group">
+                  <label for="max_budget">Max Rental Budget</label>
+                  <input type="text" id="max_budget" name="max_budget" placeholder="e.g. $2,500/mo">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bedrooms">Desired Bedrooms</label>
+                  <select id="bedrooms" name="bedrooms">
+                    <option value="">Select</option>
+                    <option value="studio">Studio</option>
+                    <option value="1">1 Bedroom</option>
+                    <option value="2">2 Bedrooms</option>
+                    <option value="3">3 Bedrooms</option>
+                    <option value="4+">4+ Bedrooms</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bathrooms">Desired Bathrooms</label>
+                  <select id="bathrooms" name="bathrooms">
+                    <option value="">Select</option>
+                    <option value="1">1 Bathroom</option>
+                    <option value="1.5">1.5 Bathrooms</option>
+                    <option value="2">2 Bathrooms</option>
+                    <option value="2.5">2.5 Bathrooms</option>
+                    <option value="3+">3+ Bathrooms</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="parking">Need Parking?</label>
+                  <select id="parking" name="parking">
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="1-spot">Yes — 1 Spot</option>
+                    <option value="2-spots">Yes — 2 Spots</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="laundry">Laundry Preference</label>
+                  <select id="laundry" name="laundry">
+                    <option value="">Select</option>
+                    <option value="in-unit">In-Unit</option>
+                    <option value="in-building">In-Building</option>
+                    <option value="either">Either Works</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="num_pets">Number of Pets</label>
+                  <select id="num_pets" name="num_pets">
+                    <option value="">Select</option>
+                    <option value="0">No Pets</option>
+                    <option value="1">1 Pet</option>
+                    <option value="2">2 Pets</option>
+                    <option value="3+">3+ Pets</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pet_details">Pet Weight &amp; Breed</label>
+                  <input type="text" id="pet_details" name="pet_details" placeholder="e.g. 30 lb Labrador">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="credit_score">Do all applicants have 650+ credit scores? If not, can you provide a co-signer?</label>
+                <select id="credit_score" name="credit_score">
+                  <option value="">Select</option>
+                  <option value="yes-all-650">Yes — all applicants are 650+</option>
+                  <option value="no-cosigner">No — but we can provide a co-signer</option>
+                  <option value="no-no-cosigner">No — and we cannot provide a co-signer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="income">Most owners require verifiable income 3× the rent. Does that work? If not, can you provide a co-signer?</label>
+                <select id="income" name="income">
+                  <option value="">Select</option>
+                  <option value="yes">Yes — we meet the 3× income requirement</option>
+                  <option value="no-cosigner">No — but we can provide a co-signer with income</option>
+                  <option value="no-no-cosigner">No — and we cannot provide a co-signer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="neighborhoods">Neighborhoods / Suburbs You're Considering</label>
+                <textarea id="neighborhoods" name="neighborhoods" placeholder="e.g. Lincoln Park, Wicker Park, Evanston..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="must_haves">Must-Haves or Anything Else We Should Know</label>
+                <textarea id="must_haves" name="must_haves" placeholder="e.g. must allow dogs, need home office space, close to Blue Line..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary form-submit">Send Message</button>
+            </form>
+            <div class="form-success" id="form-success">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <strong>Message Sent!</strong>
+              <p>Thanks for reaching out. Minh will be in touch within 24 hours.</p>
+            </div>
+          </div>
+
+          <!-- BUYER PANEL -->
+          <div class="form-panel" id="panel-buyer">
+            <form id="buyer-form" novalidate>
+
+              <!-- Name -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="b_fname">First Name</label>
+                  <input type="text" id="b_fname" name="fname" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                  <label for="b_lname">Last Name</label>
+                  <input type="text" id="b_lname" name="lname" placeholder="Doe" required>
+                </div>
+              </div>
+
+              <!-- Contact -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="b_email">Email</label>
+                  <input type="email" id="b_email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="b_phone">Phone Number</label>
+                  <input type="tel" id="b_phone" name="phone" placeholder="(312) 555-0000">
+                </div>
+              </div>
+
+              <!-- Specific Property Address -->
+              <div class="form-group">
+                <label>Is there a Specific Property that stood out? If so, type in address for reference</label>
+                <div class="address-fields">
+                  <input type="text" id="b_addr_street" name="addr_street" placeholder="Street">
+                  <input type="text" id="b_addr_street2" name="addr_street2" placeholder="Street Line 2">
+                  <div class="form-row">
+                    <input type="text" id="b_addr_city" name="addr_city" placeholder="City">
+                    <input type="text" id="b_addr_state" name="addr_state" placeholder="State / Province">
+                  </div>
+                  <div style="max-width:50%">
+                    <input type="text" id="b_addr_zip" name="addr_zip" placeholder="Postal / Zip">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dream Home Description -->
+              <div class="form-group">
+                <label for="b_dream_home">Dream Home Description</label>
+                <textarea id="b_dream_home" name="dream_home" placeholder="Describe your ideal home..."></textarea>
+              </div>
+
+              <!-- Price Range -->
+              <div class="form-group">
+                <label for="b_price_range">Price Range</label>
+                <input type="text" id="b_price_range" name="price_range" placeholder="e.g. $400,000 – $600,000">
+              </div>
+
+              <!-- Lender Approval -->
+              <div class="form-group">
+                <label>Lender Approval</label>
+                <div class="form-radio-group">
+                  <label class="form-radio-item">
+                    <input type="radio" name="lender_approval" value="yes"> Yes
+                  </label>
+                  <label class="form-radio-item">
+                    <input type="radio" name="lender_approval" value="no"> No
+                  </label>
+                  <label class="form-radio-item">
+                    <input type="radio" name="lender_approval" value="connect"> I would like to be connected with a Lender
+                  </label>
+                </div>
+              </div>
+
+              <!-- Lender Name -->
+              <div class="form-group">
+                <label for="b_lender_name">Lender Name</label>
+                <input type="text" id="b_lender_name" name="lender_name" placeholder="e.g. Chase, Wells Fargo...">
+              </div>
+
+              <!-- Working with Another Agent -->
+              <div class="form-group">
+                <label>Working with Another Agent?</label>
+                <div class="form-radio-group">
+                  <label class="form-radio-item">
+                    <input type="radio" name="other_agent" value="yes"> Yes
+                  </label>
+                  <label class="form-radio-item">
+                    <input type="radio" name="other_agent" value="no"> No
+                  </label>
+                </div>
+              </div>
+
+              <!-- Primary Purchase Type -->
+              <div class="form-group">
+                <label for="b_purchase_type">Primary Purchase Type</label>
+                <select id="b_purchase_type" name="purchase_type">
+                  <option value="">Select</option>
+                  <option value="primary">Primary Residence Purchase</option>
+                  <option value="secondary">Secondary Home Purchase</option>
+                  <option value="investment">Investment Property Purchase</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="form-group">
+                <label for="b_payment_method">Payment Method</label>
+                <select id="b_payment_method" name="payment_method">
+                  <option value="">Select</option>
+                  <option value="cash">Cash</option>
+                  <option value="loan">Loan (Mortgage)</option>
+                </select>
+              </div>
+
+              <!-- Preferred Home Style -->
+              <div class="form-group">
+                <label>Preferred Home Style</label>
+                <div class="form-check-group">
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="single-house"> Single Occupancy House</label>
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="apartment-loft"> Apartment / Loft</label>
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="flat"> Flat</label>
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="ranch"> Ranch Style</label>
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="bungalow"> Bungalow</label>
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="split-level"> Split Level</label>
+                  <label class="form-check-item"><input type="checkbox" name="home_style" value="duplex"> Duplex</label>
+                </div>
+              </div>
+
+              <!-- Bedrooms / Bathrooms -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="b_bedrooms">Number of Bedrooms</label>
+                  <input type="text" id="b_bedrooms" name="bedrooms" placeholder="e.g. 3">
+                </div>
+                <div class="form-group">
+                  <label for="b_bathrooms">Number of Bathrooms</label>
+                  <input type="text" id="b_bathrooms" name="bathrooms" placeholder="e.g. 2">
+                </div>
+              </div>
+
+              <!-- Square Feet / Acres -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="b_sqft">Square Feet</label>
+                  <input type="text" id="b_sqft" name="sqft" placeholder="e.g. 1,800">
+                </div>
+                <div class="form-group">
+                  <label for="b_acres">Acres</label>
+                  <input type="text" id="b_acres" name="acres" placeholder="e.g. 0.25">
+                </div>
+              </div>
+
+              <!-- Amenities -->
+              <div class="form-group">
+                <label>Amenities</label>
+                <div class="form-check-group">
+                  <label class="form-check-item"><input type="checkbox" name="amenities" value="central-ac"> Central Air Conditioning</label>
+                  <label class="form-check-item"><input type="checkbox" name="amenities" value="stainless-appliances"> Stainless Steel Appliances</label>
+                  <label class="form-check-item"><input type="checkbox" name="amenities" value="laundry-hookups"> Laundry Hookups</label>
+                  <label class="form-check-item"><input type="checkbox" name="amenities" value="natural-sunlight"> Natural Sunlight</label>
+                  <label class="form-check-item"><input type="checkbox" name="amenities" value="garage-parking"> Garage Parking</label>
+                  <label class="form-check-item"><input type="checkbox" name="amenities" value="other"> Other</label>
+                </div>
+              </div>
+
+              <!-- Additional Amenities -->
+              <div class="form-group">
+                <label for="b_additional_amenities">Additional Amenities</label>
+                <input type="text" id="b_additional_amenities" name="additional_amenities" placeholder="Any other amenities you'd like...">
+              </div>
+
+              <!-- Additional Information -->
+              <div class="form-group">
+                <label for="b_additional_info">Additional Information</label>
+                <textarea id="b_additional_info" name="additional_info" placeholder="Anything else Minh should know..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary form-submit">Send Message</button>
+            </form>
+            <div class="form-success" id="buyer-form-success">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <strong>Message Sent!</strong>
+              <p>Thanks for reaching out. Minh will be in touch within 24 hours.</p>
+            </div>
+          </div>
+
+          <!-- SELLER PANEL -->
+          <div class="form-panel" id="panel-seller">
+            <form id="seller-form" novalidate>
+
+              <!-- Name -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="s_fname">First Name</label>
+                  <input type="text" id="s_fname" name="fname" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                  <label for="s_lname">Last Name</label>
+                  <input type="text" id="s_lname" name="lname" placeholder="Doe" required>
+                </div>
+              </div>
+
+              <!-- Contact -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="s_email">Email</label>
+                  <input type="email" id="s_email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="s_phone">Phone Number</label>
+                  <input type="tel" id="s_phone" name="phone" placeholder="(312) 555-0000">
+                </div>
+              </div>
+
+              <!-- Property Address -->
+              <div class="form-group">
+                <label>Property Address</label>
+                <div class="address-fields">
+                  <input type="text" id="s_addr_street" name="addr_street" placeholder="Street Address">
+                  <input type="text" id="s_addr_street2" name="addr_street2" placeholder="Street Address Line 2">
+                  <div class="form-row">
+                    <input type="text" id="s_addr_city" name="addr_city" placeholder="City">
+                    <input type="text" id="s_addr_state" name="addr_state" placeholder="State / Province">
+                  </div>
+                  <div style="max-width:50%">
+                    <input type="text" id="s_addr_zip" name="addr_zip" placeholder="Postal / Zip">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Property Type -->
+              <div class="form-group">
+                <label>Property Type</label>
+                <div class="form-radio-group">
+                  <label class="form-radio-item"><input type="radio" name="property_type" value="single-family"> Single Family Home</label>
+                  <label class="form-radio-item"><input type="radio" name="property_type" value="condominium"> Condominium</label>
+                  <label class="form-radio-item"><input type="radio" name="property_type" value="townhouse"> Townhouse</label>
+                  <label class="form-radio-item"><input type="radio" name="property_type" value="multi-family"> Multi-Family Home</label>
+                  <label class="form-radio-item"><input type="radio" name="property_type" value="land"> Land</label>
+                  <label class="form-radio-item"><input type="radio" name="property_type" value="commercial"> Commercial Property</label>
+                </div>
+              </div>
+
+              <!-- Property Details -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="s_bedrooms">Number of Bedrooms</label>
+                  <input type="number" id="s_bedrooms" name="bedrooms" placeholder="e.g. 3" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="s_bathrooms">Number of Bathrooms</label>
+                  <input type="number" id="s_bathrooms" name="bathrooms" placeholder="e.g. 2" min="0" step="0.5">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="s_sqft">Square Footage</label>
+                  <input type="number" id="s_sqft" name="sqft" placeholder="e.g. 1500" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="s_year_built">Year Built</label>
+                  <input type="number" id="s_year_built" name="year_built" placeholder="e.g. 2005" min="1800" max="2026">
+                </div>
+              </div>
+
+              <!-- Reason for Selling -->
+              <div class="form-group">
+                <label for="s_reason">Reason for Selling</label>
+                <textarea id="s_reason" name="reason" placeholder="Tell Minh why you're looking to sell..."></textarea>
+              </div>
+
+              <!-- Additional Comments -->
+              <div class="form-group">
+                <label for="s_additional_info">Additional Comments or Information</label>
+                <textarea id="s_additional_info" name="additional_info" placeholder="Anything else Minh should know..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary form-submit">Send Message</button>
+            </form>
+            <div class="form-success" id="seller-form-success">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <strong>Message Sent!</strong>
+              <p>Thanks for reaching out. Minh will be in touch within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
   <footer>
-    <div class="footer-logo">Zarklow<span>AI</span></div>
-    <p>© 2026 Zarklow AI. All rights reserved.</p>
-    <a href="mailto:hello@zarklowai.com">hello@zarklowai.com</a>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo">
+            <img src="MinhHuynh_logo_white.png-2.webp" alt="Minh Huynh Real Estate">
+          </a>
+          <p>Trusted real estate expertise in the The Greater Chicago Land Area. Helping families and investors find their place in the world.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-links-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#featured">Listings</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#contact">Schedule a Call</a></li>
+              <li><a href="#contact">Send a Message</a></li>
+              <li><a href="tel:3125550198">312 970 1214</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Minh Huynh Real Estate. All rights reserved.</p>
+        <span class="license-badge">Illinois License #475.123456</span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    const vidL = document.getElementById('vid-landscape');
-    const vidP = document.getElementById('vid-portrait');
-    const vid2 = document.getElementById('vid2');
-    const isMobile = window.matchMedia('(max-width: 900px)').matches || ('ontouchstart' in window);
-    const portraitMQ = window.matchMedia('(orientation: portrait)');
-
-    function syncVideos() {
-      if (portraitMQ.matches) {
-        vidL.pause();
-        if (vidP.paused) vidP.play().catch(() => {});
-      } else {
-        vidP.pause();
-        if (vidL.paused) vidL.play().catch(() => {});
-      }
-    }
-    portraitMQ.addEventListener('change', syncVideos);
-
-    // Kick off play as soon as enough data is available
-    vidP.addEventListener('canplay', () => vidP.play().catch(() => {}), { once: true });
-    vidL.addEventListener('canplay', () => vidL.play().catch(() => {}), { once: true });
-    vidP.play().catch(() => {});
-    vidL.play().catch(() => {});
-
-    if (isMobile) {
-      [vidL, vidP].forEach(v => {
-        v.addEventListener('timeupdate', () => {
-          if (v.duration && v.currentTime >= v.duration - 0.3) v.currentTime = 0;
-        });
-      });
-    } else {
-      const CROSSFADE = 0.8;
-      let active = vidL, standby = vid2, crossfading = false;
-
-      function onTimeUpdate(e) {
-        if (e.target !== active || crossfading || !active.duration) return;
-        const remaining = active.duration - active.currentTime;
-        if (remaining <= CROSSFADE) {
-          crossfading = true;
-          standby.currentTime = 0;
-          standby.play().then(() => {
-            active.style.opacity = '0';
-            standby.style.opacity = '1';
-            setTimeout(() => {
-              active.pause();
-              active.currentTime = 0;
-              [active, standby] = [standby, active];
-              crossfading = false;
-            }, (CROSSFADE + 0.15) * 1000);
-          }).catch(() => {
-            crossfading = false;
-          });
-        }
-      }
-
-      vidL.removeAttribute('loop');
-      vidL.addEventListener('timeupdate', onTimeUpdate);
-      vid2.addEventListener('timeupdate', onTimeUpdate);
-    }
-
-    // Fallback: start on first touch (iOS Low Power Mode / strict autoplay policy)
-    document.addEventListener('touchstart', () => {
-      const active = portraitMQ.matches ? vidP : vidL;
-      if (active.paused) active.play().catch(() => {});
-    }, { once: true, passive: true });
-
     // Nav scroll effect
-    const nav = document.getElementById('nav');
+    const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 80);
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
 
+    // Hamburger (mobile) — smooth scroll on nav link click
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.querySelector('.nav-links').style.display =
+        document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex';
+    });
+
     // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
+    const revealEls = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -721,34 +1406,85 @@
         }
       });
     }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
+    revealEls.forEach(el => observer.observe(el));
 
-    // Form submit — posts to Formspree; swap YOUR_FORM_ID in the action attr per client
-    document.getElementById('audit-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const form = this;
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
-        });
-        if (res.ok) {
-          form.style.display = 'none';
-          document.getElementById('form-success').style.display = 'flex';
-        } else {
-          btn.disabled = false;
-          btn.textContent = 'Request My Free Audit →';
-          alert('Something went wrong. Please try again or email us directly.');
-        }
-      } catch {
-        btn.disabled = false;
-        btn.textContent = 'Request My Free Audit →';
-        alert('Something went wrong. Please try again or email us directly.');
+    // Hero search — Fulton Grace redirect
+    const priceOptions = {
+      rent: {
+        min: [['','Min Price'],['500','$500/mo'],['750','$750/mo'],['1000','$1,000/mo'],
+              ['1500','$1,500/mo'],['2000','$2,000/mo'],['2500','$2,500/mo'],
+              ['3000','$3,000/mo'],['4000','$4,000/mo']],
+        max: [['','Max Price'],['1000','$1,000/mo'],['1500','$1,500/mo'],['2000','$2,000/mo'],
+              ['2500','$2,500/mo'],['3000','$3,000/mo'],['4000','$4,000/mo'],
+              ['5000','$5,000/mo'],['99999','No Max']]
+      },
+      sale: {
+        min: [['','Min Price'],['100000','$100K'],['250000','$250K'],['500000','$500K'],
+              ['750000','$750K'],['1000000','$1M'],['1500000','$1.5M'],['2000000','$2M+']],
+        max: [['','Max Price'],['250000','$250K'],['500000','$500K'],['750000','$750K'],
+              ['1000000','$1M'],['1500000','$1.5M'],['2000000','$2M'],['99999999','No Max']]
       }
+    };
+    function setPriceOptions(type) {
+      const key = type === 'homes-for-rent' ? 'rent' : 'sale';
+      ['min_price','max_price'].forEach(name => {
+        const sel = document.querySelector(`[name="${name}"]`);
+        const opts = priceOptions[key][name === 'min_price' ? 'min' : 'max'];
+        sel.innerHTML = opts.map(([v,l]) => `<option value="${v}">${l}</option>`).join('');
+      });
+    }
+    const typeSelect = document.querySelector('[name="type"]');
+    setPriceOptions(typeSelect.value);
+    typeSelect.addEventListener('change', () => setPriceOptions(typeSelect.value));
+
+    document.getElementById('hero-search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const location = this.querySelector('[name="location"]').value.trim();
+      const type = this.querySelector('[name="type"]').value;
+      const minPrice = this.querySelector('[name="min_price"]').value;
+      const maxPrice = this.querySelector('[name="max_price"]').value;
+      const slug = location.toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+      const base = 'https://www.fultongrace.com/il/chicago';
+      const path = slug ? `/${slug}/${type}/` : `/${type}/`;
+      const beds = this.querySelector('[name="beds"]').value;
+      const params = new URLSearchParams();
+      if (minPrice) params.set('price_min', minPrice);
+      if (maxPrice) params.set('price_max', maxPrice);
+      if (beds) params.set('bedroom_count_min', beds);
+      const qs = params.toString() ? `?${params.toString()}` : '';
+      window.open(`${base}${path}${qs}`, '_blank');
+    });
+
+    // Form tab toggle
+    document.querySelectorAll('.form-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.form-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Renter form — client-side only
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    });
+
+    // Buyer form — client-side only
+    document.getElementById('buyer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('buyer-form').style.display = 'none';
+      document.getElementById('buyer-form-success').style.display = 'block';
+    });
+
+    // Seller form — client-side only
+    document.getElementById('seller-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('seller-form').style.display = 'none';
+      document.getElementById('seller-form-success').style.display = 'block';
     });
   </script>
 </body>
